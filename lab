@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paylaşılan Sənəd — Baxış</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #1f2937;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+      padding: 20px;
+    }
+
+    .blurred-doc {
+      position: fixed;
+      inset: 0;
+      background: #e5e7eb;
+      padding: 40px 24px;
+      filter: blur(7px);
+      transform: scale(1.04);
+      opacity: 0.92;
+      pointer-events: none;
+      user-select: none;
+      display: flex;
+      justify-content: center;
+    }
+
+    .doc-page {
+      width: 100%;
+      max-width: 780px;
+      background: #ffffff;
+      padding: 48px;
+      border-radius: 6px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      color: #111827;
+    }
+
+    .doc-header {
+      border-bottom: 2px solid #d1d5db;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #4b5563;
+    }
+
+    .doc-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .doc-line {
+      height: 12px;
+      background: #d1d5db;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .doc-line.short {
+      width: 65%;
+    }
+
+    .doc-table {
+      margin-top: 24px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .doc-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      padding: 14px;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 14px;
+    }
+
+    .doc-row:last-child {
+      border-bottom: none;
+    }
+
+    .overlay {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 20px;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 13.5px;
+      color: #4b5563;
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    .file-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #1f2937;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #2563eb;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .edu-note {
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: #6b7280;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .sim-result {
+      display: none;
+      margin-top: 14px;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blurred-doc" aria-hidden="true">
+    <div class="doc-page">
+      <div class="doc-header">
+        <span>DOC-2026-Q4.PDF</span>
+        <span>Məhdud baxış rejimi</span>
+      </div>
+      <div class="doc-title">Daxili Hesabat və Qeydiyyat Siyahısı</div>
+      <div class="doc-line"></div>
+      <div class="doc-line"></div>
+      <div class="doc-line short"></div>
+
+      <div class="doc-table">
+        <div class="doc-row">
+          <strong>Kod</strong>
+          <strong>Məlumat bölməsi</strong>
+          <strong>Status</strong>
+        </div>
+        <div class="doc-row">
+          <span>#104</span>
+          <span>Yekun cədvəl və əlavə qeydlər</span>
+          <span>Gizli</span>
+        </div>
+        <div class="doc-row">
+          <span>#105</span>
+          <span>İştirakçı siyahısı və bölgü</span>
+          <span>Gizli</span>
+        </div>
+        <div class="doc-row">
+          <span>#106</span>
+          <span>Təsdiq edilmiş yekun rəylər</span>
+          <span>Gizli</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay">
+    <div class="badge">Məhdud girişli PDF sənədi</div>
+    <h1>Sənədə baxmaq üçün daxil olun</h1>
+    <p class="subtitle">
+      Bu fayl qorunan baxış rejimində paylaşılıb. Məzmunu açmaq üçün hesabınızı təsdiqləyin.
+    </p>
+
+    <div class="file-box">
+      Fayl: <strong>Hesabat_2026.pdf</strong> (1.8 MB)
+    </div>
+
+    <form id="simForm">
+      <label for="username">İstifadəçi adı</label>
+      <input id="username" type="text" placeholder="istifadəçi_adı" required />
+
+      <label for="pass">Şifrə</label>
+      <input id="pass" type="password" placeholder="••••••••" required />
+
+      <button type="submit">Sənədi aç</button>
+    </form>
+
+    <div class="sim-result" id="simBox">
+      <strong>Tədris simulyasiyası:</strong> Form göndərildi, lakin heç bir məlumat xarici serverə ötürülmədi. Fişinq səhifələrində real login məlumatı daxil etməzdən əvvəl URL ünvanını və mənbəni yoxlamaq vacibdir.
+    </div>
+
+    <p class="edu-note">
+      Kibertəhlükəsizlik tədris nümunəsidir — real parollarınızı daxil etməyin.
+    </p>
+  </div>
+
+  <script>
+    document.getElementById("simForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("simBox").style.display = "block";
+      document.getElementById("pass").value = "";
+    });
+  </script>
+</body>
+</html>
